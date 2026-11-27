@@ -230,6 +230,18 @@ local plugins = {
         dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-tree/nvim-web-devicons' }, -- if you prefer nvim-web-devicons
     },
 
+    {
+        "sammaji/markdown-preview.nvim",
+        cmd = { "MarkdownPreviewToggle", "MarkdownPreview", "MarkdownPreviewStop" },
+        ft = { "markdown" },
+        opts = {},
+        -- no `build` needed: lazy.nvim runs the plugin's build.lua, which
+        -- downloads a prebuilt server binary (no Node.js required).
+        keys = {
+            { "<leader>mp", "<cmd>MarkdownPreviewToggle<cr>", ft = "markdown", desc = "Markdown Preview" },
+        },
+    },
+
     -- {
     --     "lukas-reineke/indent-blankline.nvim",
     --     main = "ibl",
