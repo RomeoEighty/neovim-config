@@ -133,3 +133,24 @@ cmp.setup {
     },
 }
 
+-- command line completion
+local cmdline_mapping = cmp.mapping.preset.cmdline {
+    ["<C-k>"] = { c = cmp.mapping.select_prev_item() },
+    ["<C-j>"] = { c = cmp.mapping.select_next_item() },
+}
+
+cmp.setup.cmdline({ "/", "?" }, {
+    mapping = cmdline_mapping,
+    sources = {
+        { name = "buffer" },
+    },
+})
+
+cmp.setup.cmdline(":", {
+    mapping = cmdline_mapping,
+    sources = cmp.config.sources({
+        { name = "path" },
+    }, {
+        { name = "cmdline" },
+    }),
+})
