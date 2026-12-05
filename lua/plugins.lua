@@ -170,22 +170,11 @@ local plugins = {
     {
         "zbirenbaum/copilot.lua",
         config = function()
-            -- for zbirenbaum/copilot-cmp
             require("copilot").setup({
-                suggestion = { enabled = false },
+                -- inline (ghost text) suggestions; accept with <M-l>
+                suggestion = { enabled = true, auto_trigger = true },
                 panel = { enabled = false },
             })
-        end,
-    },
-
-    {
-        "zbirenbaum/copilot-cmp",
-        dependencies = {
-            "hrsh7th/nvim-cmp",
-            "zbirenbaum/copilot.lua",
-        },
-        config = function ()
-            require("copilot_cmp").setup()
         end,
     },
 

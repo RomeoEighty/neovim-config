@@ -42,7 +42,6 @@ local kind_icons = {
     Event = "",
     Operator = "",
     TypeParameter = "󰉺",
-    Copilot = "",
 }
 -- find more here: https://www.nerdfonts.com/cheat-sheet
 
@@ -107,7 +106,6 @@ cmp.setup {
                 luasnip = "[Luasnip]",
                 buffer = "[Buffer]",
                 path = "[Path]",
-                copilot = "[Copilot]",
             })[entry.source.name]
             return vim_item
         end,
@@ -118,13 +116,9 @@ cmp.setup {
         { name = "luasnip" },
         { name = "buffer" },
         { name = "path" },
-        { name = "copilot" },
     },
     window = {
         documentation = cmp.config.window.bordered(),
-    },
-    experimental = {
-        ghost_text = true,
     },
 }
 
